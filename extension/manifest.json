@@ -1,0 +1,57 @@
+{
+  "manifest_version": 3,
+  "name": "Chess Discord RPC",
+  "version": "1.0.2",
+  "author": "devid",
+  "description": "Mostra su Discord cosa stai facendo su Lichess, Chess.com, Chesstempo e PyChess (partita, spectate, vantaggio/svantaggio +1/-1).",
+  "permissions": [
+    "tabs",
+    "storage"
+  ],
+  "host_permissions": [
+    "http://127.0.0.1:48291/*",
+    "*://*.lichess.org/*",
+    "*://*.chess.com/*",
+    "*://*.chesstempo.com/*",
+    "*://*.pychess.org/*"
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Chess Discord RPC",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://*.lichess.org/*"],
+      "js": ["content/common.js", "content/lichess.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["*://*.chess.com/*"],
+      "js": ["content/common.js", "content/chesscom.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["*://*.chesstempo.com/*"],
+      "js": ["content/common.js", "content/chesstempo.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["*://*.pychess.org/*"],
+      "js": ["content/common.js", "content/pychess.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

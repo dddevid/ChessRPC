@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:paddingHorizontal="24dp"
+    android:paddingTop="24dp"
+    android:paddingBottom="16dp">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:fontFamily="sans-serif-medium"
+        android:letterSpacing="-0.02"
+        android:text="@string/onb_discord_title"
+        android:textColor="@color/ink_primary"
+        android:textSize="26sp" />
+
+    <TextView
+        android:id="@+id/tvOnbDiscordSubtitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:lineSpacingMultiplier="1.4"
+        android:text="@string/onb_discord_sub_app"
+        android:textColor="@color/ink_secondary"
+        android:textSize="15sp" />
+
+    <LinearLayout
+        android:id="@+id/cardOnbDiscordStatus"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:background="@drawable/bg_card_surface"
+        android:orientation="vertical"
+        android:padding="16dp"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/tvOnbDiscordStateTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fontFamily="sans-serif-medium"
+            android:textColor="@color/ink_primary"
+            android:textSize="15sp" />
+
+        <TextView
+            android:id="@+id/tvOnbDiscordStateBody"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:lineSpacingMultiplier="1.35"
+            android:textColor="@color/ink_secondary"
+            android:textSize="14sp" />
+    </LinearLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnOnbDiscordApp"
+        style="@style/ChessButtonPrimary"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/onb_discord_btn_app" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnOnbDiscordWeb"
+        style="@style/ChessButtonSecondary"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:text="@string/onb_discord_btn_web" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnOnbDiscordContinue"
+        style="@style/ChessButtonPrimary"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:text="@string/action_continue"
+        android:visibility="gone" />
+</LinearLayout>

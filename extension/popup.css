@@ -1,0 +1,249 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  width: 320px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: #111318;
+  color: #e6e8ee;
+  padding: 14px;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.title-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo {
+  font-size: 24px;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  background: #1f2430;
+  border-radius: 10px;
+  border: 1px solid #2e3444;
+}
+
+h1 {
+  font-size: 14px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.subtitle {
+  font-size: 10px;
+  color: #8f96a8;
+  margin-top: 2px;
+}
+
+.status-card,
+.preview-card,
+.settings {
+  background: #181c24;
+  border: 1px solid #262b38;
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+
+.status-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.status-row,
+.setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+}
+
+.label {
+  color: #a0a7b8;
+}
+
+.badge {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.badge-ok {
+  background: rgba(46, 204, 113, 0.16);
+  color: #4ade80;
+}
+
+.badge-warn {
+  background: rgba(250, 204, 21, 0.16);
+  color: #facc15;
+}
+
+.badge-err {
+  background: rgba(248, 113, 113, 0.16);
+  color: #f87171;
+}
+
+.preview-header {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #7c8499;
+  margin-bottom: 6px;
+}
+
+.preview-site {
+  font-size: 13px;
+  font-weight: 700;
+  color: #81a1f8;
+}
+
+.preview-details {
+  font-size: 12px;
+  color: #e6e8ee;
+  margin-top: 4px;
+}
+
+.preview-state {
+  font-size: 12px;
+  font-weight: 600;
+  color: #4ade80;
+  margin-top: 3px;
+}
+
+.preview-state.losing {
+  color: #f87171;
+}
+
+.preview-state.neutral {
+  color: #a0a7b8;
+}
+
+.settings {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+select {
+  background: #111318;
+  color: #e6e8ee;
+  border: 1px solid #2e3444;
+  border-radius: 6px;
+  padding: 4px 8px;
+  font-size: 12px;
+}
+
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 38px;
+  height: 20px;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  inset: 0;
+  background-color: #2e3444;
+  transition: 0.2s;
+  border-radius: 20px;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 14px;
+  width: 14px;
+  left: 3px;
+  bottom: 3px;
+  background-color: #ffffff;
+  transition: 0.2s;
+  border-radius: 50%;
+}
+
+input:checked + .slider {
+  background-color: #5865f2;
+}
+
+input:checked + .slider:before {
+  transform: translateX(18px);
+}
+
+.hidden {
+  display: none !important;
+}
+
+.token-box {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 4px;
+  border-top: 1px solid #262b38;
+}
+
+.token-label {
+  font-size: 11px;
+  color: #a0a7b8;
+}
+
+.token-row {
+  display: flex;
+  gap: 6px;
+}
+
+.token-row input {
+  flex: 1;
+  min-width: 0;
+  background: #111318;
+  color: #e6e8ee;
+  border: 1px solid #2e3444;
+  border-radius: 6px;
+  padding: 5px 8px;
+  font-size: 11px;
+}
+
+.token-row button {
+  background: #5865f2;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  padding: 5px 10px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.token-row button:hover {
+  background: #4752c4;
+}
+
+.token-hint {
+  font-size: 10px;
+  color: #7c8499;
+  line-height: 1.35;
+}

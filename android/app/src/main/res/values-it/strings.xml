@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Chess Discord RPC</string>
+    <string name="app_title_short">ChessRPC</string>
+    <string name="accessibility_service_label">ChessRPC Rilevamento App</string>
+    <string name="accessibility_service_description">Rileva automaticamente quando apri le app ufficiali di Chess.com o Lichess per aggiornare la tua Rich Presence su Discord.</string>
+
+    <string name="nav_home">Home</string>
+    <string name="nav_diagnostics">Diagnostica</string>
+    <string name="nav_settings">Impostazioni</string>
+    <string name="action_back">Indietro</string>
+    <string name="action_skip">Salta</string>
+    <string name="action_continue">Continua</string>
+    <string name="action_continue_anyway">Continua comunque</string>
+
+    <string name="onb_welcome_title">Le tue partite di scacchi su Discord</string>
+    <string name="onb_welcome_body">Aggiorna il tuo profilo Discord automaticamente quando giochi dalle app ufficiali Chess.com e Lichess, direttamente dal telefono.</string>
+    <string name="onb_welcome_cta">Inizia configurazione</string>
+    <string name="onb_preview_playing">Gioca a</string>
+    <string name="onb_preview_details">Blitz • In partita vs Magnus</string>
+    <string name="onb_preview_state">In vantaggio (+3) | Bianco</string>
+
+    <string name="onb_discord_title">Collega il tuo Discord</string>
+    <string name="onb_discord_sub_app">Conferma con un tocco nell\'app Discord già installata sul telefono. Nessuna password da digitare.</string>
+    <string name="onb_discord_sub_web">L\'app Discord non risulta installata su questo dispositivo. Accedi con email e password.</string>
+    <string name="onb_discord_btn_app">Accedi con l\'app Discord</string>
+    <string name="onb_discord_btn_opening">Apertura Discord...</string>
+    <string name="onb_discord_btn_web">Usa email e password</string>
+    <string name="onb_discord_btn_switch">Cambia account Discord</string>
+    <string name="onb_discord_waiting_title">In attesa di conferma</string>
+    <string name="onb_discord_waiting_body">Conferma l\'accesso nella schermata dell\'app Discord.</string>
+    <string name="onb_discord_connected_as">Collegato come %1$s</string>
+    <string name="onb_discord_connected_generic">Account Discord collegato</string>
+    <string name="onb_discord_connected_body">Puoi procedere al passaggio successivo o cambiare account.</string>
+    <string name="onb_discord_err_title">Accesso non completato</string>
+    <string name="onb_discord_err_body">%1$s. Riprova oppure usa email e password.</string>
+    <string name="onb_net_err_title">Nessuna connessione internet</string>
+    <string name="onb_net_err_body">Controlla Wi-Fi o dati mobili prima di accedere.</string>
+
+    <string name="onb_perm_title">Attiva il rilevamento</string>
+    <string name="onb_perm_body">Questi permessi permettono a ChessRPC di riconoscere quando apri Chess.com o Lichess e restare attivo mentre giochi.</string>
+    <string name="onb_perm_notif_title">Notifiche in background</string>
+    <string name="onb_perm_notif_pending">Da consentire</string>
+    <string name="onb_perm_notif_ok">Attive</string>
+    <string name="onb_perm_notif_btn_allow">Consenti</string>
+    <string name="onb_perm_notif_btn_ok">Attive</string>
+    <string name="onb_perm_acc_title">Accessibilità</string>
+    <string name="onb_perm_acc_pending">Da attivare per rilevare le partite</string>
+    <string name="onb_perm_acc_ok">Attiva</string>
+    <string name="onb_perm_acc_btn_enable">Attiva</string>
+    <string name="onb_perm_acc_btn_ok">Attiva</string>
+    <string name="onb_perm_restricted_help">Bloccato da \'Impostazione con restrizioni\'?</string>
+    <string name="onb_perm_battery_title">Nessun limite batteria</string>
+    <string name="onb_perm_battery_pending">Consigliato per partite lunghe</string>
+    <string name="onb_perm_battery_ok">Nessuna restrizione</string>
+    <string name="onb_perm_battery_btn">Escludi</string>
+    <string name="onb_perm_battery_btn_ok">OK</string>
+
+    <string name="onb_ready_title">Tutto pronto</string>
+    <string name="onb_ready_subtitle">Apri Chess.com o Lichess quando vuoi: lo stato su Discord si aggiornerà in automatico.</string>
+    <string name="onb_ready_discord_ok">Discord: collegato (%1$s)</string>
+    <string name="onb_ready_discord_ok_generic">Discord: collegato</string>
+    <string name="onb_ready_discord_missing">Discord: non ancora collegato (puoi farlo dalla Home)</string>
+    <string name="onb_ready_perms_ok">Rilevamento app: pronto</string>
+    <string name="onb_ready_perms_missing">Rilevamento app: da completare in Diagnostica</string>
+    <string name="onb_ready_apps_found">App scacchi trovate: %1$s</string>
+    <string name="onb_ready_apps_none">Nessuna app di scacchi trovata (installa Chess.com o Lichess)</string>
+    <string name="onb_ready_finish">Avvia e vai all\'app</string>
+
+    <string name="sheet_restricted_title">Sblocca Accessibilità su Android 13+</string>
+    <string name="sheet_restricted_intro">Per le app installate fuori dal Play Store, Android blocca Accessibilità al primo tentativo. Segui questi 3 passaggi:</string>
+    <string name="sheet_restricted_step1">1. Apri Accessibilità, trova ChessRPC e prova ad attivarlo (apparirà l\'avviso \'Impostazione con restrizioni\', tocca OK).</string>
+    <string name="sheet_restricted_step2">2. Apri Info App qui sotto, tocca il menu ⋮ in alto a destra e seleziona \'Consenti impostazioni con restrizioni\'.</string>
+    <string name="sheet_restricted_step3">3. Torna in Accessibilità e attiva l\'interruttore di ChessRPC.</string>
+    <string name="sheet_restricted_btn1">1. Apri Accessibilità</string>
+    <string name="sheet_restricted_btn2">2. Apri Info App (menu ⋮)</string>
+
+    <string name="home_pill_connected">Connesso</string>
+    <string name="home_pill_connecting">Connessione...</string>
+    <string name="home_pill_error">Errore</string>
+    <string name="home_discord_header">Stato su Discord</string>
+    <string name="home_live_waiting">In attesa di una partita</string>
+    <string name="home_live_none">Nessuna attività</string>
+    <string name="home_live_sub">Apri Chess.com o Lichess dal telefono</string>
+    <string name="home_open_chesscom">Apri Chess.com</string>
+    <string name="home_open_lichess">Apri Lichess</string>
+    <string name="home_service_active">Servizio attivo</string>
+    <string name="home_service_paused">Servizio in pausa</string>
+    <string name="home_service_sub_active_user">In ascolto in background per %1$s.</string>
+    <string name="home_service_sub_active">In ascolto in background.</string>
+    <string name="home_service_sub_paused">Avvia il servizio per aggiornare Discord mentre giochi.</string>
+    <string name="home_btn_pause">Metti in pausa</string>
+    <string name="home_btn_start">Avvia servizio</string>
+
+    <string name="diag_title">Diagnostica</string>
+    <string name="diag_all_ok">Tutti i controlli sono attivi.</string>
+    <string name="diag_one_issue">1 elemento richiede attenzione.</string>
+    <string name="diag_many_issues">%1$d elementi richiedono attenzione.</string>
+    <string name="diag_test_rpc">Invia stato di test su Discord</string>
+    <string name="diag_test_sent">Stato di test inviato a Discord.</string>
+    <string name="diag_start_first">Avvia prima il servizio dalla Home.</string>
+    <string name="diag_view_logs">Visualizza log eventi</string>
+    <string name="diag_logs_title">Log eventi</string>
+    <string name="diag_logs_empty">Nessun evento registrato.</string>
+    <string name="diag_logs_copy">Copia log</string>
+    <string name="diag_logs_copied">Log copiati negli appunti.</string>
+
+    <string name="chk_net_title">Connessione internet</string>
+    <string name="chk_net_ok_badge">Online</string>
+    <string name="chk_net_ok_detail">Rete attiva e pronta per il Gateway Discord.</string>
+    <string name="chk_net_err_badge">Offline</string>
+    <string name="chk_net_err_detail">Controlla Wi-Fi o dati mobili, poi riprova.</string>
+    <string name="chk_net_retry">Riprova</string>
+
+    <string name="chk_discord_title">Account Discord</string>
+    <string name="chk_discord_service_title">Servizio Discord</string>
+    <string name="chk_discord_missing_badge">Non collegato</string>
+    <string name="chk_discord_missing_detail">Collega Discord per aggiornare lo stato mentre giochi.</string>
+    <string name="chk_discord_expired_badge">Sessione scaduta</string>
+    <string name="chk_discord_expired_detail">Il token salvato non è più valido. Ripeti l\'accesso.</string>
+    <string name="chk_discord_err_badge">Errore rete</string>
+    <string name="chk_discord_err_detail">Connessione a Discord interrotta.</string>
+    <string name="chk_discord_reconnect">Riconnetti</string>
+    <string name="chk_discord_paused_badge">In pausa</string>
+    <string name="chk_discord_paused_detail">Account collegato%1$s. Avvia il servizio per mostrare le partite.</string>
+    <string name="chk_discord_ok_badge">Connesso</string>
+    <string name="chk_discord_ok_detail">Collegato come %1$s tramite Gateway v10.</string>
+    <string name="chk_discord_conn_badge">Connessione...</string>
+    <string name="chk_discord_conn_detail">Connessione al Gateway Discord in corso.</string>
+
+    <string name="chk_acc_title">Rilevamento app di scacchi</string>
+    <string name="chk_acc_ok_badge">Attivo</string>
+    <string name="chk_acc_ok_detail">Servizio Accessibilità attivo per Chess.com e Lichess.</string>
+    <string name="chk_acc_err_badge">Disattivato</string>
+    <string name="chk_acc_err_detail">Attiva ChessRPC in Accessibilità per rilevare quando apri una partita.</string>
+    <string name="chk_acc_open">Apri Accessibilità</string>
+    <string name="chk_acc_restricted">Bloccato su Android 13+?</string>
+
+    <string name="chk_bg_title">Notifiche e background</string>
+    <string name="chk_bg_notif_badge">Notifiche bloccate</string>
+    <string name="chk_bg_notif_detail">Consenti le notifiche per mantenere attivo il servizio mentre giochi.</string>
+    <string name="chk_bg_notif_btn">Consenti notifiche</string>
+    <string name="chk_bg_bat_badge">Limite batteria</string>
+    <string name="chk_bg_bat_detail">Android potrebbe sospendere ChessRPC in background durante una partita.</string>
+    <string name="chk_bg_bat_btn">Escludi da risparmio</string>
+    <string name="chk_bg_ok_badge">Ottimale</string>
+    <string name="chk_bg_ok_detail">Notifiche consentite e nessuna restrizione batteria.</string>
+
+    <string name="chk_apps_title">App di scacchi installate</string>
+    <string name="chk_apps_ok_badge">%1$d trovate</string>
+    <string name="chk_apps_ok_detail">Rilevate sul telefono: %1$s.</string>
+    <string name="chk_apps_none_badge">Non trovate</string>
+    <string name="chk_apps_none_detail">Installa l\'app ufficiale di Chess.com o Lichess dal Play Store.</string>
+
+    <string name="settings_title">Impostazioni</string>
+    <string name="settings_account_title">Account Discord</string>
+    <string name="settings_account_none">Nessun account collegato</string>
+    <string name="settings_account_connected">Collegato come %1$s</string>
+    <string name="settings_account_generic">Account collegato</string>
+    <string name="settings_change_account">Cambia account Discord</string>
+    <string name="settings_logout">Disconnetti account</string>
+    <string name="settings_logged_out">Account Discord disconnesso.</string>
+    <string name="settings_lichess_title">Profilo Lichess (opzionale)</string>
+    <string name="settings_lichess_desc">Permette di mostrare avversario, rating e modalità esatti quando giochi su Lichess.</string>
+    <string name="settings_lichess_hint">Username Lichess</string>
+    <string name="settings_lichess_save">Salva username</string>
+    <string name="settings_lichess_saved">Username Lichess salvato.</string>
+    <string name="settings_lang_title">Lingua</string>
+    <string name="settings_lang_system">Sistema</string>
+    <string name="settings_lang_it">Italiano</string>
+    <string name="settings_lang_en">English</string>
+    <string name="settings_setup_title">Configurazione</string>
+    <string name="settings_rerun_onb">Rifai configurazione guidata</string>
+    <string name="settings_advanced_btn">Opzioni avanzate (Token e Client ID)</string>
+    <string name="settings_adv_title">Opzioni avanzate</string>
+    <string name="settings_adv_token_hint">Discord Token</string>
+    <string name="settings_adv_client_hint">Application Client ID</string>
+    <string name="settings_adv_save">Salva modifiche</string>
+    <string name="settings_adv_saved">Impostazioni avanzate salvate.</string>
+
+    <string name="toast_confirm_discord">Conferma l\'accesso nell\'app Discord...</string>
+    <string name="toast_account_linked">Account Discord collegato</string>
+    <string name="toast_login_failed">Accesso non riuscito: %1$s</string>
+    <string name="toast_acc_hint">Seleziona \'App installate\' e attiva ChessRPC.</string>
+    <string name="toast_app_not_found">App non trovata sul telefono.</string>
+    <string name="login_web_title">Accedi a Discord</string>
+    <string name="notif_active">Servizio attivo</string>
+    <string name="notif_waiting">Connesso (%1$s) — in attesa di Chess.com / Lichess</string>
+    <string name="notif_connecting">Connessione a Discord...</string>
+    <string name="notif_disconnected">Disconnesso</string>
+</resources>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chess Discord RPC</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="title-group">
+        <span class="logo">♞</span>
+        <div>
+          <h1>Chess Discord RPC</h1>
+          <p class="subtitle">Lichess • Chess.com • Chesstempo • PyChess</p>
+        </div>
+      </div>
+      <label class="switch" id="enabledSwitch" title="Attiva / Disattiva RPC">
+        <input type="checkbox" id="enabledToggle" checked />
+        <span class="slider"></span>
+      </label>
+    </header>
+
+    <section class="status-card">
+      <div class="status-row">
+        <span class="label" id="bridgeLabel">Bridge locale</span>
+        <span id="bridgeStatus" class="badge badge-warn">Controllo...</span>
+      </div>
+      <div class="status-row">
+        <span class="label">Discord RPC</span>
+        <span id="discordStatus" class="badge badge-warn">-</span>
+      </div>
+    </section>
+
+    <section class="preview-card" id="previewCard">
+      <div class="preview-header" id="previewHeader">Stato attuale</div>
+      <div id="previewSite" class="preview-site">Nessun sito di scacchi attivo</div>
+      <div id="previewDetails" class="preview-details">Apri Lichess o Chess.com per iniziare</div>
+      <div id="previewState" class="preview-state"></div>
+    </section>
+
+    <section class="settings">
+      <div class="setting-row">
+        <label for="modeSelect" id="modeLabel">Modalità</label>
+        <select id="modeSelect">
+          <option value="bridge" id="optBridge">PC (Bridge locale)</option>
+          <option value="gateway" id="optGateway">Android / Mobile</option>
+        </select>
+      </div>
+      <div class="token-box hidden" id="gatewayBox">
+        <label for="tokenInput" class="token-label" id="tokenLabel">Token Discord (solo Mobile/Android)</label>
+        <div class="token-row">
+          <input type="password" id="tokenInput" placeholder="Incolla token Discord..." autocomplete="off" />
+          <button type="button" id="saveTokenBtn">Salva</button>
+        </div>
+        <p class="token-hint" id="tokenHint">Su Android (Firefox Nightly / Kiwi / Lemur) si connette direttamente a Discord senza PC.</p>
+      </div>
+      <div class="setting-row">
+        <label for="langSelect" id="langLabel">Lingua</label>
+        <select id="langSelect">
+          <option value="it">Italiano</option>
+          <option value="en">English</option>
+        </select>
+      </div>
+      <div class="setting-row">
+        <label for="opponentToggle" id="opponentLabel">Mostra avversario</label>
+        <input type="checkbox" id="opponentToggle" checked />
+      </div>
+    </section>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

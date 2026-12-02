@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg_canvas">#0E1110</color>
+    <color name="bg_surface">#161A18</color>
+    <color name="bg_nav">#141816</color>
+    <color name="bg_inset">#1E2421</color>
+    <color name="border_subtle">#272E2B</color>
+    <color name="border_active">#5FA348</color>
+
+    <color name="accent_primary">#5FA348</color>
+    <color name="accent_primary_pressed">#4E893A</color>
+    <color name="accent_on_primary">#0B1209</color>
+    <color name="accent_tint">#1A2917</color>
+
+    <color name="ink_primary">#F2F4F3</color>
+    <color name="ink_secondary">#99A49E</color>
+    <color name="ink_muted">#66706B</color>
+
+    <color name="status_ok">#5FA348</color>
+    <color name="status_warn">#D99B26</color>
+    <color name="status_warn_bg">#241E12</color>
+    <color name="status_warn_border">#4B3C1D</color>
+
+    <color name="status_err">#DF5252</color>
+    <color name="status_err_bg">#261616</color>
+    <color name="status_err_border">#522626</color>
+
+    <color name="discord_card_bg">#111316</color>
+    <color name="discord_card_border">#23272F</color>
+</resources>
