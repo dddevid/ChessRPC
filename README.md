@@ -27,7 +27,7 @@ If the app is already installed, opening `ChessRPC-Setup.exe` again will ask if 
 
 **Firefox**
 1. Download [`chess-discord-rpc-firefox-1.0.2.xpi`](https://github.com/dddevid/ChessRPC/releases/tag/v1.0.2) from [Releases](https://github.com/dddevid/ChessRPC/releases/tag/v1.0.2).
-2. Open `about:debugging#/runtime/this-firefox`, click **Load Temporary Add-on**, and select the `.xpi` file.
+2. Drag the `.xpi` file into Firefox (or open `about:addons`, click the gear icon, and choose **Install Add-on From File...**).
 
 ## Android (no PC needed)
 
