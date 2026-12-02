@@ -72,4 +72,4 @@ gradle -p android assembleDebug
 
 ## Author
 
-Created by **devid** (v1.0.2).
+Created by **devid**
