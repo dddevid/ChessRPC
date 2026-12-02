@@ -13,6 +13,7 @@ use std::thread;
 use std::time::Duration;
 
 const CREATE_NO_WINDOW: u32 = 0x0800_0000;
+const EMBEDDED_APP_ZIP: &[u8] = include_bytes!(concat!(env!("OUT_DIR"), "/app.zip"));
 const MB_OK: u32 = 0x0000_0000;
 const MB_YESNOCANCEL: u32 = 0x0000_0003;
 const MB_ICONINFORMATION: u32 = 0x0000_0040;
@@ -92,13 +93,6 @@ fn startup_shortcut_path() -> Result<PathBuf, String> {
         .join("ChessRPC.lnk"))
 }
 
-fn source_dir() -> Result<PathBuf, String> {
-    let exe = env::current_exe().map_err(|e| format!("{}: {}", tr("Impossibile leggere percorso setup", "Cannot read setup path"), e))?;
-    exe.parent()
-        .map(|p| p.to_path_buf())
-        .ok_or_else(|| tr("Percorso setup non valido.", "Invalid setup path.").to_string())
-}
-
 fn find_node_exe() -> Option<PathBuf> {
     if let Ok(out) = Command::new("where")
         .arg("node")
@@ -166,41 +160,6 @@ fn stop_existing_services() {
 
     wait_for_port_free(48291, 2500);
     thread::sleep(Duration::from_millis(300));
-}
-
-fn copy_file_with_retry(src: &Path, dst: &Path) -> Result<(), String> {
-    let mut last_err = None;
-    for _ in 0..6 {
-        match fs::copy(src, dst) {
-            Ok(_) => return Ok(()),
-            Err(e) => {
-                last_err = Some(e);
-                thread::sleep(Duration::from_millis(200));
-            }
-        }
-    }
-    Err(format!(
-        "{} {}: {}",
-        tr("Errore copia", "Failed to copy"),
-        src.display(),
-        last_err.map(|e| e.to_string()).unwrap_or_default()
-    ))
-}
-
-fn copy_dir_all(src: &Path, dst: &Path) -> Result<(), String> {
-    fs::create_dir_all(dst).map_err(|e| format!("{}: {}", dst.display(), e))?;
-    let entries = fs::read_dir(src).map_err(|e| format!("{}: {}", src.display(), e))?;
-    for entry in entries {
-        let entry = entry.map_err(|e| e.to_string())?;
-        let ty = entry.file_type().map_err(|e| e.to_string())?;
-        let dst_path = dst.join(entry.file_name());
-        if ty.is_dir() {
-            copy_dir_all(&entry.path(), &dst_path)?;
-        } else {
-            copy_file_with_retry(&entry.path(), &dst_path)?;
-        }
-    }
-    Ok(())
 }
 
 fn register_run_key(conhost: &Path, node: &Path, entry_script: &Path) -> Result<(), String> {
@@ -298,16 +257,41 @@ fn run_uninstall() -> Result<(), String> {
     Ok(())
 }
 
-fn run_install() -> Result<(), String> {
-    let src = source_dir()?;
-    let src_app = src.join("app");
-    if !src_app.join("server").join("index.js").exists() {
-        return Err(tr(
-            "Cartella 'app' non trovata accanto al setup. Estrai tutto il file ZIP prima di avviare ChessRPC-Setup.exe.",
-            "Folder 'app' was not found next to the setup. Extract the entire ZIP file before running ChessRPC-Setup.exe.",
-        ).to_string());
-    }
+fn extract_embedded_app(dest: &Path) -> Result<(), String> {
+    fs::create_dir_all(dest).map_err(|e| format!("{}: {}", dest.display(), e))?;
+    let tmp_zip = dest.join("_chessrpc_app.zip");
+    fs::write(&tmp_zip, EMBEDDED_APP_ZIP)
+        .map_err(|e| format!("{}: {}", tr("Impossibile scrivere i file temporanei", "Failed to write temporary files"), e))?;
 
+    let windir = env::var("WINDIR").unwrap_or_else(|_| r"C:\Windows".to_string());
+    let tar_exe = PathBuf::from(windir).join("System32").join("tar.exe");
+
+    let status = Command::new(&tar_exe)
+        .args([
+            "-xf",
+            &tmp_zip.display().to_string(),
+            "-C",
+            &dest.display().to_string(),
+        ])
+        .creation_flags(CREATE_NO_WINDOW)
+        .stdout(Stdio::null())
+        .stderr(Stdio::null())
+        .status()
+        .map_err(|e| format!("tar.exe: {}", e))?;
+
+    let _ = fs::remove_file(&tmp_zip);
+
+    if status.success() && dest.join("server").join("index.js").exists() {
+        Ok(())
+    } else {
+        Err(tr(
+            "Impossibile estrarre i file dell'app.",
+            "Could not extract application files.",
+        ).to_string())
+    }
+}
+
+fn run_install() -> Result<(), String> {
     let node = match find_node_exe() {
         Some(p) => p,
         None => {
@@ -342,7 +326,7 @@ fn run_install() -> Result<(), String> {
         let _ = fs::remove_file(&legacy_exe);
     }
 
-    copy_dir_all(&src_app, &dest)?;
+    extract_embedded_app(&dest)?;
     register_run_key(&conhost, &node, &entry_script)?;
 
     Command::new(&conhost)

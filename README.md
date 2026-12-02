@@ -14,8 +14,7 @@ Both the interface and Discord messages support English and Italian.
 
 ### 1. Install the PC app
 
-1. Download [`ChessRPC-PC-1.0.2.zip`](https://github.com/dddevid/ChessRPC/releases/tag/v1.0.2) from the [Releases](https://github.com/dddevid/ChessRPC/releases/tag/v1.0.2) page and extract it.
-2. Open `ChessRPC-Setup.exe`.
+1. Download [`ChessRPC-Setup.exe`](https://github.com/dddevid/ChessRPC/releases/tag/v1.0.2) from [Releases](https://github.com/dddevid/ChessRPC/releases/tag/v1.0.2) and open it.
 
 If the app is already installed, opening `ChessRPC-Setup.exe` again will ask if you want to update or uninstall it. It starts automatically with Windows.
 
